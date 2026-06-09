@@ -374,6 +374,7 @@ else:
         # Open positions metrics
         open_profit = round(sum(p["net_profit"] for p in positions_raw), 2)
         open_dir = 1 if open_profit > 0 else (-1 if open_profit < 0 else 0)
+        open_pct = (open_profit / acc['balance'] * 100) if acc['balance'] > 0 else 0.0
         
         # Closed trades metrics
         total_trades_count = len(df_filtered)
@@ -404,6 +405,12 @@ else:
 
         pl_dir = 1 if total_net_pl > 0 else (-1 if total_net_pl < 0 else 0)
 
+        # Percentage returns relative to starting balance of the period
+        start_bal = acc['balance'] - total_net_pl
+        closed_pct = (total_net_pl / start_bal * 100) if start_bal > 0 else (total_net_pl / acc['balance'] * 100 if acc['balance'] > 0 else 0.0)
+        gross_profit_pct = (total_profit_sum / start_bal * 100) if start_bal > 0 else (total_profit_sum / acc['balance'] * 100 if acc['balance'] > 0 else 0.0)
+        gross_loss_pct = (total_loss_sum / start_bal * 100) if start_bal > 0 else (total_loss_sum / acc['balance'] * 100 if acc['balance'] > 0 else 0.0)
+
         # ==============================================================
         # TABS NAVIGATION
         # ==============================================================
@@ -422,7 +429,7 @@ else:
             with col_b:
                 st.markdown(draw_custom_metric("Equity", f"{acc['equity']:,.2f} {currency_sym}"), unsafe_allow_html=True)
             with col_c:
-                st.markdown(draw_custom_metric("Floating Profit", f"{open_profit:+.2f} {currency_sym}", open_dir), unsafe_allow_html=True)
+                st.markdown(draw_custom_metric("Floating Profit", f"{open_profit:+.2f} {currency_sym} ({open_pct:+.2f}%)", open_dir), unsafe_allow_html=True)
             with col_d:
                 margin_lvl = f"{acc['margin_level']:.1f}%" if acc['margin'] > 0 else "N/A"
                 st.markdown(draw_custom_metric("Margin Level", margin_lvl), unsafe_allow_html=True)
@@ -430,7 +437,7 @@ else:
             # Filtered Trade performance Grid
             col_e, col_f, col_g, col_h = st.columns(4)
             with col_e:
-                st.markdown(draw_custom_metric("Total Closed P/L", f"{total_net_pl:+.2f} {currency_sym}", pl_dir), unsafe_allow_html=True)
+                st.markdown(draw_custom_metric("Total Closed P/L", f"{total_net_pl:+.2f} {currency_sym} ({closed_pct:+.2f}%)", pl_dir), unsafe_allow_html=True)
             with col_f:
                 st.markdown(draw_custom_metric("Total Trades Count", f"{total_trades_count}"), unsafe_allow_html=True)
             with col_g:
@@ -441,9 +448,9 @@ else:
             # Secondary breakdown metrics
             col_ea, col_eb, col_ec, col_ed = st.columns(4)
             with col_ea:
-                st.markdown(draw_custom_metric("Gross Profit", f"{total_profit_sum:+.2f} {currency_sym}", 1), unsafe_allow_html=True)
+                st.markdown(draw_custom_metric("Gross Profit", f"{total_profit_sum:+.2f} {currency_sym} ({gross_profit_pct:+.2f}%)", 1), unsafe_allow_html=True)
             with col_eb:
-                st.markdown(draw_custom_metric("Gross Loss", f"{total_loss_sum:+.2f} {currency_sym}", -1), unsafe_allow_html=True)
+                st.markdown(draw_custom_metric("Gross Loss", f"{total_loss_sum:+.2f} {currency_sym} ({gross_loss_pct:+.2f}%)", -1), unsafe_allow_html=True)
             with col_ec:
                 st.markdown(draw_custom_metric("Profit Trades Count", f"{total_profit_trades}"), unsafe_allow_html=True)
             with col_ed:
