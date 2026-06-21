@@ -228,9 +228,9 @@ def connection_screen():
         """, unsafe_allow_html=True)
         
         with st.form("mt5_conn_form"):
-            login_id = st.number_input("MT5 Login ID / Account Number", step=1, format="%d", value=415763999)
-            password = st.text_input("Investor / Master Password", type="password", value="Sarbo1998@")
-            server = st.text_input("Broker Server", value="Exness-MT5Trial14")
+            login_id = st.number_input("MT5 Login ID / Account Number", step=1, format="%d", value=128074421)
+            password = st.text_input("Investor / Master Password", type="password", value="Pradip@1999")
+            server = st.text_input("Broker Server", value="Exness-MT5Real7")
             path = st.text_input("Terminal Path (Optional override for terminal64.exe)", value="", placeholder="e.g. C:\\Program Files\\MT5\\terminal64.exe")
             
             submit = st.form_submit_button("Submit & Connect", use_container_width=True)
