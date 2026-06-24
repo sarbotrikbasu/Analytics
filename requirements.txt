@@ -12,7 +12,18 @@ numpy>=1.26.0
 
 # Streamlit frontend
 streamlit>=1.41.1
+altair>=5.3.0
 requests>=2.32.3
 
 # Utilities
 python-dotenv>=1.0.0
+
+# ── Forex News Sentiment Workflow ──────────────────────────
+# HTTP client (async-native, used by forex_news_backend.py)
+httpx>=0.27.0
+
+# RSS feed parser (6.0.x — sgmllib3k requires system python3-feedparser on Linux)
+feedparser>=6.0.8
+
+# Anthropic Claude AI SDK
+anthropic>=0.40.0
